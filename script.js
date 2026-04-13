@@ -1,3 +1,25 @@
+// if (btn.style.position !== 'fixed') {
+//   const rect = btn.getBoundingClientRect();
+
+//   // placeholder에 버튼 크기 고정
+//   const placeholder = document.getElementById('btn-no-placeholder');
+//   placeholder.style.width  = bw + 'px';
+//   placeholder.style.height = bh + 'px';
+
+//   btn.style.transition = 'none';
+//   btn.style.position = 'fixed';
+//   btn.style.left = rect.left + 'px';
+//   btn.style.top  = rect.top  + 'px';
+
+//   requestAnimationFrame(() => {
+//     requestAnimationFrame(() => {
+//       btn.style.transition = 'left 0.4s ease, top 0.4s ease';
+//       btn.style.left = x + 'px';
+//       btn.style.top  = y + 'px';
+//     });
+//   });
+// }
+
 // ── Stars background ──────────────────────────────────────────
 function createStars() {
   const container = document.querySelector('.stars');
@@ -26,10 +48,27 @@ function moveNoButton() {
   const maxY = window.innerHeight - bh - margin;
   const x = Math.random() * maxX + margin / 2;
   const y = Math.random() * maxY + margin / 2;
-  btn.style.position = 'fixed';
-  btn.style.left = x + 'px';
-  btn.style.top  = y + 'px';
-  btn.style.transform = 'none';
+
+  if (btn.style.position !== 'fixed') {
+    // 첫 이동: 현재 위치를 fixed 좌표로 먼저 고정한 뒤 이동
+    const rect = btn.getBoundingClientRect();
+    btn.style.transition = 'none';
+    btn.style.position = 'fixed';
+    btn.style.left = rect.left + 'px';
+    btn.style.top  = rect.top  + 'px';
+
+    // 한 프레임 뒤에 transition 켜고 이동
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        btn.style.transition = 'left 0.4s ease, top 0.4s ease';
+        btn.style.left = x + 'px';
+        btn.style.top  = y + 'px';
+      });
+    });
+  } else {
+    btn.style.left = x + 'px';
+    btn.style.top  = y + 'px';
+  }
 }
 
 // ── Heart explosion ────────────────────────────────────────────
